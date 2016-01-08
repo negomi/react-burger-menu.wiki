@@ -1,6 +1,22 @@
 Frequently Asked Questions
 =====================
 
+## Can I change the `transition` property of the menu?
+
+Yes, but it's not recommended for animations other than Slide due to how other page elements are designed to move with the transition.
+
+You can access it through the `bmMenuWrap` key of the `styles` prop:
+
+```javascript
+var styles = {
+  bmMenuWrap: {
+    transition: ''
+  }
+}
+
+<Menu styles={ styles } />
+```
+
 ## Why doesn't the `Link` component from `react-router` work?
 
 react-burger-menu uses [Radium](https://github.com/FormidableLabs/radium) to manage its styles. To use the `Link` component, you need to [wrap it in Radium](https://github.com/FormidableLabs/radium/tree/master/docs/faq#why-doesnt-radium-work-on-somecomponent) first, like this:
