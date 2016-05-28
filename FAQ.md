@@ -41,3 +41,15 @@ export default React.createClass({
   }
 });
 ```
+
+## I'm getting a `Warning: React attempted to reuse markup in a container but the checksum was invalid` error.
+
+When rendering this component on the server, you need to pass the user agent via the [`radiumConfig`](https://github.com/FormidableLabs/radium/tree/master/docs/api#configuseragent) prop so Radium knows which vendor prefixes to apply.
+
+This is an example of how that would look using Express:
+
+```javascript
+<Menu radiumConfig={{userAgent: req.headers['user-agent']}} />
+```
+
+See the docs on [server-side rendering](https://github.com/negomi/react-burger-menu#server-side-rendering).
