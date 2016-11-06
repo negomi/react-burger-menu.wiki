@@ -71,3 +71,32 @@ Unlike the rest of your content, fixed elements need to be placed **outside** yo
 ```
 
 A common use for this is a fixed header, but the same applies to any elements you want to remain fixed and positioned relative to the viewport.
+
+## I want to use custom components inside my menu, but this breaks Firefox.
+
+This is due to react-burger-menu's dependency on Radium. Radium currently only works with native HTML elements. There are two ways to solve this issue:
+
+1. You can wrap each custom component in Radium, as described here: https://github.com/negomi/react-burger-menu/wiki/FAQ#why-doesnt-the-link-component-from-react-router-work
+
+2. The above solution could get annoying if you have a lot of custom components, so an alternative is to wrap each component in a plain `<span>` or `<div>` instead:
+
+```javascript
+import React from 'react';
+import { slide as Menu } from 'react-burger-menu';
+import { Link } from 'react-router';
+
+// Custom components
+import Icon from './Icon';
+import TextInput from './TextInput';
+
+export default React.createClass({
+  render() {
+    return (
+      <Menu customCrossIcon={<span><Icon name="times" /></span>}>
+        <div><TextInput placeholder='Type here...' /></div>
+        <div><Link to="/foo">Foo</Link></div>
+      </Menu>
+    );
+  }
+});
+```
