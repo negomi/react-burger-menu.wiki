@@ -33,8 +33,6 @@ This is an example of how that would look using Express:
 <Menu radiumConfig={{userAgent: req.headers['user-agent']}} />
 ```
 
-See the docs on [server-side rendering](https://github.com/negomi/react-burger-menu#server-side-rendering).
-
 ## I have a fixed header, but it's scrolling with the rest of the page when I open the menu.
 
 Unlike the rest of your content, fixed elements need to be placed **outside** your `page-wrap` element, so your layout structure will look something like this:
