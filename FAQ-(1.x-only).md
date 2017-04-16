@@ -23,33 +23,21 @@ export default React.createClass({
 });
 ```
 
-## I'm getting a `Warning: React attempted to reuse markup in a container but the checksum was invalid` error.
+## I'm doing server-side rendering and getting a `Warning: React attempted to reuse markup in a container but the checksum was invalid` error.
 
-When rendering this component on the server, you need to pass the user agent via the [`radiumConfig`](https://github.com/FormidableLabs/radium/tree/master/docs/api#configuseragent) prop so Radium knows which vendor prefixes to apply.
+In universal/isomorphic applications, you need to pass the user agent to the component via the [`radiumConfig`](https://github.com/FormidableLabs/radium/tree/master/docs/api#configuseragent) prop so Radium knows which vendor prefixes to apply.
 
 This is an example of how that would look using Express:
 
 ```javascript
-<Menu radiumConfig={{userAgent: req.headers['user-agent']}} />
+<Menu radiumConfig={{ userAgent: req.headers['user-agent'] }} />
 ```
 
-## I have a fixed header, but it's scrolling with the rest of the page when I open the menu.
-
-Unlike the rest of your content, fixed elements need to be placed **outside** your `page-wrap` element, so your layout structure will look something like this:
+If you're not terribly concerned with memory/data usage and for some reason can't provide the user agent (for example, your application sits behind a CDN or other proxy), you can specify the user agent `'all'` to use all vendor prefixes.
 
 ```javascript
-<div id="outer-container">
-  <header>I am a fixed header!</header>
-  <Menu pageWrapId={ "page-wrap" } outerContainerId={ "outer-container" } />
-  <main id="page-wrap">
-    .
-    .
-    .
-  </main>
-</div>
+<Menu radiumConfig={{ userAgent: 'all' }} />
 ```
-
-A common use for this is a fixed header, but the same applies to any elements you want to remain fixed and positioned relative to the viewport.
 
 ## I want to use custom components inside my menu, but this breaks Firefox.
 
