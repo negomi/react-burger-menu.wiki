@@ -34,3 +34,11 @@ Unlike the rest of your content, fixed elements need to be placed **outside** yo
 ```
 
 A common use for this is a fixed header, but the same applies to any elements you want to remain fixed and positioned relative to the viewport.
+
+## This package is making my Webpack bundle huge due to `snapsvg-cjs`.
+
+If you're not using one of the animations that needs Snap.svg (Elastic or Bubble), then you can import the menu like this:
+```js
+import Menu from 'react-burger-menu/lib/menus/slide'
+```
+This will keep Snap.svg out of your bundle.
