@@ -3,7 +3,7 @@ Frequently Asked Questions
 
 ## I imported the menu but the burger icon isn't showing and the menu opens when I click anywhere.
 
-You most likely need to add styles. The burger icon is there, but invisible, and taking up the entire screen because it defaults to 100% width/height you haven't given it a size/background color yet.
+You most likely need to add styles. The burger icon is there, but invisible, and taking up the entire screen because it defaults to 100% width/height and you haven't given it a size/background color yet.
 
 From the [docs on styling](https://github.com/negomi/react-burger-menu/blob/master/README.md#styling):
 > All the animations are handled internally by the component. However, the visual styles (colors, fonts etc.) are not, and need to be supplied, either with CSS or with a JavaScript object passed as the `styles` prop.
