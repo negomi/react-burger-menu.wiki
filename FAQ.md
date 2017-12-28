@@ -49,3 +49,52 @@ If you're not using one of the animations that needs Snap.svg (Elastic or Bubble
 import Menu from 'react-burger-menu/lib/menus/slide'
 ```
 This will keep Snap.svg out of your bundle.
+
+## I want to control the open state programmatically but I don't understand how to use the `isOpen` prop.
+
+First, you need to store the menu state somewhere outside the component (the simplest place would be in a parent component's state, so I'll use that to demonstrate). Now you have control of that state (i.e. the menu is a 'controlled component'), you can set it to whatever you want via other actions (e.g. a click on a menu item or a custom burger icon). Then all you have to do is pass that state down (via the `isOpen` prop), and the menu will open/close according to the state you pass.
+
+The code would look something like this:
+
+```javascript
+class ParentComponent extends React.Component {
+  constructor (props) {
+    super(props)
+    this.state = {
+      menuOpen: false
+    }
+  }
+
+  // This keeps your state in sync with the opening/closing of the menu
+  // via the default means, e.g. clicking the X, pressing the ESC key etc.
+  handleStateChange (state) {
+    this.setState({menuOpen: state.isOpen})  
+  }
+  
+  // This can be used to close the menu, e.g. when a user clicks a menu item
+  closeMenu () {
+    this.setState({menuOpen: false})
+  }
+
+  // This can be used to toggle the menu, e.g. when using a custom icon
+  // Tip: You probably want to hide either/both default icons if using a custom icon
+  // See https://github.com/negomi/react-burger-menu#custom-icons
+  toggleMenu () {
+    this.setState({menuOpen: !this.state.menuOpen})
+  }
+
+  render () {
+    return (
+      <div>
+        <Menu isOpen={this.state.menuOpen} onStateChange={(state) => this.handleStateChange(state)}>
+          <a onClick={() => this.closeMenu()}>Home</a>
+          <a onClick={() => this.closeMenu()}>About</a>
+          <a onClick={() => this.closeMenu()}>Contact</a>
+          <a onClick={() => this.closeMenu()}>Settings</a>
+        </Menu>
+        <CustomIcon onClick={() => this.toggleMenu()} />
+      </div>
+    )
+  }
+}
+```
