@@ -86,7 +86,10 @@ class ParentComponent extends React.Component {
   render () {
     return (
       <div>
-        <Menu isOpen={this.state.menuOpen} onStateChange={(state) => this.handleStateChange(state)}>
+        <Menu 
+          isOpen={this.state.menuOpen}
+          onStateChange={(state) => this.handleStateChange(state)}
+        >
           <a onClick={() => this.closeMenu()}>Home</a>
           <a onClick={() => this.closeMenu()}>About</a>
           <a onClick={() => this.closeMenu()}>Contact</a>
