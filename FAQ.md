@@ -101,3 +101,27 @@ class ParentComponent extends React.Component {
   }
 }
 ```
+
+## My page content is still scrollable when the menu is open.
+
+The solution to this will vary depending on your element hierarchy, but the simplest approach is to set `height: 100%;` on every element from your 'page wrap' element and above (including `body` and `html`). Then on the 'page wrap' element itself, also set `overflow: auto;`. This is how the demo page achieves the lack of scrolling.
+
+'Page wrap' element means either the one with the explicit `pageWrapId`, or if you're using a simpler menu, just whichever element is wrapping your page content.
+
+This is some example markup, showing every element you would need to apply `height: 100%;` to (it doesn't have to be applied inline, that's just for demo purposes):
+```html
+<html style="height: 100%;">
+  <head />
+  <body style="height: 100%;">
+    <div id="app" style="height: 100%;">
+      <div id="outer-container" style="height: 100%;">
+        <Menu />
+        <div id="page-wrap" style="height: 100%; overflow: auto;">
+          <!-- Your page content -->
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
+```
+You can refer to the demo page for a working example.
