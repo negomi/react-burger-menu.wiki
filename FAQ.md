@@ -13,7 +13,6 @@ From the [docs on styling](https://github.com/negomi/react-burger-menu/blob/mast
 Yes, but it's not recommended for animations other than Slide due to how other page elements are designed to move with the transition.
 
 You can access it through the `bmMenuWrap` key of the `styles` prop:
-
 ```javascript
 var styles = {
   bmMenuWrap: {
@@ -22,6 +21,13 @@ var styles = {
 }
 
 <Menu styles={ styles } />
+```
+
+Or with CSS:
+```css
+.bm-menu-wrap {
+  transition: '' !important;
+}
 ```
 
 ## I have a fixed header, but it's scrolling with the rest of the page when I open the menu.
