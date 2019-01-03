@@ -1,0 +1,1 @@
+When i open the menu in mobile it goes bananas. The menu items are visible even when it is in closed state
