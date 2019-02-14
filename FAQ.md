@@ -131,3 +131,7 @@ This is some example markup, showing every element you would need to apply `heig
 </html>
 ```
 You can refer to the demo page for a working example.
+
+## Why is `overflow-x: hidden` being set on the `html` and `body` elements?
+
+This is to avoid horizontal scrolling issues present in some browsers when the menu is open. If it's causing you problems, you can prevent this property being added by passing `htmlClassName` and `bodyClassName` props. When you pass these, no styles will be applied to the `html`/`body` elements automatically, and you can instead use the classes to apply any styles you need.
