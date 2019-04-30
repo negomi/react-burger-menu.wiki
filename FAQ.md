@@ -86,7 +86,7 @@ class ParentComponent extends React.Component {
   // Tip: You probably want to hide either/both default icons if using a custom icon
   // See https://github.com/negomi/react-burger-menu#custom-icons
   toggleMenu () {
-    this.setState({menuOpen: !this.state.menuOpen})
+    this.setState(state => ({menuOpen: !state.menuOpen}))
   }
 
   render () {
