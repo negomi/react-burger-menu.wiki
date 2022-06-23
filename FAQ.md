@@ -194,3 +194,13 @@ You can refer to the demo page for a working example.
 ## Why is `overflow-x: hidden` being set on the `html` and `body` elements?
 
 This is to avoid horizontal scrolling issues present in some browsers when the menu is open. If it's causing you problems, you can prevent this property being added by passing `htmlClassName` and `bodyClassName` props. When you pass these, no styles will be applied to the `html`/`body` elements automatically, and you can instead use the classes to apply any styles you need.
+
+## Is there a way to add dropdowns or submenus inside this component?
+
+Yes, react-burger-menu just provides a container. It has no opinions about what you put inside it, so you can build submenus or dropdowns however you like.
+
+You can pass any component as a child of the menu, so a dropdown menu from a library or one that you implement yourself should just work.
+
+If you were looking for a package that supports multilevel nested menus out of the box, it looks like there are a few others that support it, e.g. https://www.npmjs.com/package/react-sidenav
+
+Or this one, which you might be able to use inside react-burger-menu: https://github.com/gholme4/react-nested-menu
